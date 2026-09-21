@@ -307,6 +307,10 @@ func (s *service) updateBHSettings(location string, params bhconfig.Payload) (bo
 
 	content, err := ioutil.ReadFile(filePath)
 	if err != nil {
+		if os.IsNotExist(err) {
+			s.logger.Debug("BH_settings.cfg is missing; it will be seeded on the next maphack patch")
+			return false, nil
+		}
 		s.logger.Debug(fmt.Sprintf("Failed to read settings file: %v", err))
 		return false, err
 	}
@@ -408,6 +412,8 @@ func transformGs(gs string) int {
 		return 1
 	case "GS3 - Amsterdam":
 		return 2
+	case "GS4 - Singapore":
+		return 3
 	default:
 		return -1
 	}

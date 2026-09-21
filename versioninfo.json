@@ -3,13 +3,13 @@
         "FileVersion": {
             "Major": 1,
             "Minor": 2,
-            "Patch": 3,
+            "Patch": 4,
             "Build": 0
         },
         "ProductVersion": {
             "Major": 1,
             "Minor": 2,
-            "Patch": 3,
+            "Patch": 4,
             "Build": 0
         },
         "FileFlagsMask": "3f",
@@ -22,14 +22,14 @@
         "Comments": "Resurgence launcher",
         "CompanyName": "Resurgence",
         "FileDescription": "Resurgence Launcher",
-        "FileVersion": "v1.2.3",
+        "FileVersion": "v1.2.4",
         "InternalName": "resurgence-launcher.exe",
         "LegalCopyright": "Copyright (c) 2024 Slashdiablo Resurgence",
         "LegalTrademarks": "",
         "OriginalFilename": "Resurgence.exe",
         "PrivateBuild": "",
         "ProductName": "Resurgence launcher",
-        "ProductVersion": "v1.2.3",
+        "ProductVersion": "v1.2.4",
         "SpecialBuild": ""
     },
     "VarFileInfo": {
