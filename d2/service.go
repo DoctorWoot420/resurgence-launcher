@@ -273,16 +273,7 @@ func (s *service) resetPatch(path string, files []PatchFile, filesToIgnore []str
 			}
 
 			// Make sure we don't remove the ignored files.
-			var ignore bool
-
-			for _, ignored := range filesToIgnore {
-				if file.Name == ignored {
-					ignore = true
-					break
-				}
-			}
-
-			if !ignore {
+			if !isIgnoredMaphackFile(file.Name, filesToIgnore) {
 				// File that shouldn't be on disk exists, remove it.
 				err = os.Remove(filePath)
 				if err != nil {
@@ -884,21 +875,11 @@ func (s *service) getFilesToPatch(files []PatchFile, d2path string, filesToIgnor
 		// Full path on disk to the patch file.
 		localPath := localizePath(fmt.Sprintf("%s/%s", d2path, f.Name))
 
-		// Check if the file should be ignored or not.
-		if filesToIgnore != nil && len(filesToIgnore) > 0 {
-			var ignore bool
-			for _, ignored := range filesToIgnore {
-				// If the current file should be ignored, just skip it.
-				if f.Name == ignored {
-					ignore = true
-					break
-				}
-			}
-
-			// File should be ignored, continue with the next.
-			if ignore {
-				continue
-			}
+		// Skip launcher-managed files only when they already exist. A clean
+		// Diablo install has no BH.cfg / BH_settings.cfg yet; those still
+		// need to be downloaded from the maphack pack on first patch.
+		if shouldSkipManagedMaphackFile(d2path, f.Name, filesToIgnore) {
+			continue
 		}
 		// Check if file has been deprecated.
 		if f.Deprecated {
@@ -1063,8 +1044,30 @@ type PatchAction struct {
 
 // launcherManagedMaphackFiles are written by the BH generator / settings sync
 // and must not be treated as out of date or replaced by the stock maphack pack.
+// Missing files are still patched so a clean install gets BH_settings.cfg.
 func launcherManagedMaphackFiles() []string {
 	return []string{"BH.cfg", "BH_settings.cfg", "bh.cfg", "bh_settings.cfg"}
+}
+
+func isIgnoredMaphackFile(fileName string, filesToIgnore []string) bool {
+	for _, ignored := range filesToIgnore {
+		if fileName == ignored {
+			return true
+		}
+	}
+	return false
+}
+
+func shouldSkipManagedMaphackFile(d2path, fileName string, filesToIgnore []string) bool {
+	if !isIgnoredMaphackFile(fileName, filesToIgnore) {
+		return false
+	}
+
+	exists, err := fileExistsOnDisk(fileName, d2path)
+	if err != nil {
+		return false
+	}
+	return exists
 }
 
 // NewService returns a service with all the dependencies.

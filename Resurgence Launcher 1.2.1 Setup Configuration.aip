@@ -14,7 +14,7 @@
     <ROW Property="ProductCode" Value="1033:{41B6F136-985B-46FB-B1D2-14720FEBE419} " Type="16"/>
     <ROW Property="ProductLanguage" Value="1033"/>
     <ROW Property="ProductName" Value="Resurgence Launcher"/>
-    <ROW Property="ProductVersion" Value="1.2.1" Options="32"/>
+    <ROW Property="ProductVersion" Value="1.2.4" Options="32"/>
     <ROW Property="RUNAPPLICATION" Value="1" Type="4"/>
     <ROW Property="SecureCustomProperties" Value="OLDPRODUCTS;AI_NEWERPRODUCTFOUND"/>
     <ROW Property="UpgradeCode" Value="{C779DB70-2B37-44F9-A61D-9624D670109A}"/>
